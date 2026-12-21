@@ -28,6 +28,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Keep the floating WhatsApp action clear of the mobile hero copy.
+  const whatsappFab = document.querySelector('.whatsapp-fab');
+  const heroSection = document.querySelector('.hero-section');
+  if (whatsappFab && heroSection && 'IntersectionObserver' in window) {
+    const compactViewport = window.matchMedia('(max-width: 639px)');
+    let heroIsVisible = false;
+    const updateWhatsappVisibility = () => {
+      const shouldHide = compactViewport.matches && heroIsVisible;
+      whatsappFab.classList.toggle('is-hidden', shouldHide);
+      whatsappFab.setAttribute('aria-hidden', String(shouldHide));
+      whatsappFab.tabIndex = shouldHide ? -1 : 0;
+    };
+    const heroBounds = heroSection.getBoundingClientRect();
+    heroIsVisible = heroBounds.bottom > 0 && heroBounds.top < window.innerHeight;
+    updateWhatsappVisibility();
+
+    const heroObserver = new IntersectionObserver((entries) => {
+      heroIsVisible = entries.some((entry) => entry.isIntersecting);
+      updateWhatsappVisibility();
+    });
+    heroObserver.observe(heroSection);
+    compactViewport.addEventListener('change', updateWhatsappVisibility);
+  }
+
   // Dynamic Decap CMS Portfolio Gallery Loader
   const grid = document.getElementById("portfolioGrid");
   if (grid) {
