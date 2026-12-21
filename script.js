@@ -75,3 +75,64 @@ function sendQuickWhatsApp(customText) {
   const text = customText || "Hi Stevin! I visited zamuraitattoo.com and would like to book a consultation at Zamurai Tattoo & Piercing Studio in Chullikkal, Fort Kochi.";
   window.open(`https://wa.me/919048169666?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 }
+
+// Google Ads WhatsApp lead conversion tracking.
+(function initGoogleAdsWhatsAppConversions() {
+  const conversionId = 'AW-18496446534';
+  const conversionSendTo = 'AW-18496446534/0J6vCIG0iZsdEMbA5fNE';
+  const tagScriptUrl = 'https://www.googletagmanager.com/gtag/js?id=' + conversionId;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function() {
+    window.dataLayer.push(arguments);
+  };
+
+  if (!window.__zamuraiGoogleAdsTagInitialized) {
+    window.__zamuraiGoogleAdsTagInitialized = true;
+    window.gtag('js', new Date());
+    window.gtag('config', conversionId, { send_page_view: false });
+
+    const tagAlreadyLoaded = Array.from(document.scripts).some((script) =>
+      script.src.includes('googletagmanager.com/gtag/js?id=' + conversionId)
+    );
+
+    if (!tagAlreadyLoaded) {
+      const googleAdsTag = document.createElement('script');
+      googleAdsTag.async = true;
+      googleAdsTag.src = tagScriptUrl;
+      document.head.appendChild(googleAdsTag);
+    }
+  }
+
+  const sendConversion = (callback) => {
+    const eventParameters = { send_to: conversionSendTo };
+    if (typeof callback === 'function') {
+      eventParameters.event_callback = callback;
+      eventParameters.event_timeout = 1000;
+    }
+    window.gtag('event', 'conversion', eventParameters);
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    const whatsappLink = target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/send"]');
+    const programmaticCta = target.closest('[onclick*="sendEstimatorWhatsApp"], [onclick*="sendQuickWhatsApp"]');
+    if (!whatsappLink && !programmaticCta) return;
+
+    if (whatsappLink && whatsappLink.target !== '_blank') {
+      event.preventDefault();
+      let navigationStarted = false;
+      const continueToWhatsApp = () => {
+        if (navigationStarted) return;
+        navigationStarted = true;
+        window.location.assign(whatsappLink.href);
+      };
+      sendConversion(continueToWhatsApp);
+      return;
+    }
+
+    sendConversion();
+  }, true);
+})();
