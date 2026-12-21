@@ -818,22 +818,26 @@
             <div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
                 <div>
-                  <label for="calcSize" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">3. Tattoo Size (inches)</label>
-                  <input id="calcSize" type="text" inputmode="text" placeholder="e.g., 2x2" oninput="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none" />
-                  <p class="text-pewter text-xs mt-2">Enter width × height, such as 2x2 inches.</p>
+                  <label for="calcWidth" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">3. Width (inches)</label>
+                  <input id="calcWidth" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="e.g., 2" oninput="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none" />
                 </div>
                 <div>
-                  <label for="calcRate" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">4. Design Complexity</label>
-                  <select id="calcRate" onchange="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none">
-                    <option value="900" selected>Standard · ₹900 per additional sq in</option>
-                    <option value="800">Simple · ₹800 per additional sq in</option>
-                    <option value="1000">Highly detailed · ₹1,000 per additional sq in</option>
-                  </select>
+                  <label for="calcHeight" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">4. Height (inches)</label>
+                  <input id="calcHeight" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="e.g., 2" oninput="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none" />
                 </div>
+              </div>
+              <p class="text-pewter text-xs mt-2">Enter width and height separately; the calculator multiplies them for the square-inch area.</p>
+              <div class="mt-5">
+                <label for="calcRate" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">5. Design Complexity</label>
+                <select id="calcRate" onchange="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none">
+                  <option value="900" selected>Standard · ₹900 per additional sq in</option>
+                  <option value="800">Simple · ₹800 per additional sq in</option>
+                  <option value="1000">Highly detailed · ₹1,000 per additional sq in</option>
+                </select>
               </div>
 
               <div class="mt-5">
-                <label for="calcNotes" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">5. Placement &amp; Reference Notes</label>
+                <label for="calcNotes" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">6. Placement &amp; Reference Notes</label>
                 <textarea id="calcNotes" rows="2" placeholder="Describe the placement and style. You can share your reference photo on WhatsApp..." class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none"></textarea>
               </div>
             </div>
@@ -975,12 +979,13 @@
       window.updateEstimate = function() {
         const styleEl = document.getElementById('calcStyle');
         const scaleEl = document.getElementById('calcScale');
-        const sizeEl = document.getElementById('calcSize');
+        const widthEl = document.getElementById('calcWidth');
+        const heightEl = document.getElementById('calcHeight');
         const rateEl = document.getElementById('calcRate');
         const outDur = document.getElementById('outDuration');
         const outEst = document.getElementById('outEstimate');
         const outNote = document.getElementById('outNote');
-        if (!styleEl || !scaleEl || !sizeEl || !rateEl || !outDur || !outEst || !outNote) return;
+        if (!styleEl || !scaleEl || !widthEl || !heightEl || !rateEl || !outDur || !outEst || !outNote) return;
 
         const style = styleEl.value;
         const scale = scaleEl.value;
@@ -992,18 +997,17 @@
           return;
         }
 
-        const sizeMatch = sizeEl.value.trim().match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)$/i);
+        const width = Number(widthEl.value);
+        const height = Number(heightEl.value);
         const rate = Number(rateEl.value) || 900;
         const rateLabel = rate === 800 ? 'Simple' : rate === 1000 ? 'Highly detailed' : 'Standard';
-        if (!sizeEl.value.trim()) {
+        if (!widthEl.value.trim() || !heightEl.value.trim()) {
           outEst.textContent = 'Enter size';
-          outNote.textContent = 'Example: 2x2 inches';
-        } else if (!sizeMatch || Number(sizeMatch[1]) <= 0 || Number(sizeMatch[2]) <= 0) {
-          outEst.textContent = 'Check size format';
-          outNote.textContent = 'Enter width × height, such as 2x2';
+          outNote.textContent = 'Enter width and height in inches';
+        } else if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+          outEst.textContent = 'Check dimensions';
+          outNote.textContent = 'Enter a positive width and height';
         } else {
-          const width = Number(sizeMatch[1]);
-          const height = Number(sizeMatch[2]);
           const area = width * height;
           const billedArea = Math.max(area, 1);
           const additionalArea = Math.max(0, billedArea - 1);
@@ -1030,7 +1034,8 @@
       window.sendEstimatorWhatsApp = function() {
         const styleSel = document.getElementById('calcStyle');
         const scaleSel = document.getElementById('calcScale');
-        const sizeEl = document.getElementById('calcSize');
+        const widthEl = document.getElementById('calcWidth');
+        const heightEl = document.getElementById('calcHeight');
         const rateSel = document.getElementById('calcRate');
         const notesEl = document.getElementById('calcNotes');
         const estEl = document.getElementById('outEstimate');
@@ -1040,7 +1045,9 @@
         const notes = notesEl ? notesEl.value.trim() : '';
         const styleText = styleSel.options[styleSel.selectedIndex].text;
         const scaleText = scaleSel.options[scaleSel.selectedIndex].text;
-        const sizeText = sizeEl ? sizeEl.value.trim() : '';
+        const widthText = widthEl ? widthEl.value.trim() : '';
+        const heightText = heightEl ? heightEl.value.trim() : '';
+        const sizeText = widthText && heightText ? `${widthText} × ${heightText}` : '';
         const rateText = rateSel ? rateSel.options[rateSel.selectedIndex].text : 'Standard · ₹900 per additional sq in';
         const estText = estEl ? estEl.textContent : 'Enter size';
         const basisText = outNote ? outNote.textContent : '';
