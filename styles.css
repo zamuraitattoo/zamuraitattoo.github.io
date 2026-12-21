@@ -208,6 +208,14 @@ body {
 
 .hero-video-caption {
   z-index: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.8rem;
+}
+
+.hero-video-caption .font-serif {
+  font-size: 1.1rem;
 }
 
 .hero-cinematic-section .hero-intro-copy .text-alabaster {
@@ -227,17 +235,4 @@ body {
 .hero-secondary-cta:hover {
   border-color: var(--accent-gold);
   color: var(--accent-gold-light);
-}
-
-@media (max-width: 639px) {
-  .hero-video-caption {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding: 0.8rem;
-  }
-
-  .hero-video-caption .font-serif {
-    font-size: 1.1rem;
-  }
 }
