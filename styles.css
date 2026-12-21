@@ -156,42 +156,58 @@ body {
 /* Cinematic scroll-scrub layer, limited to the homepage introduction. */
 .hero-cinematic-section {
   isolation: isolate;
+  overflow: visible;
   background:
     radial-gradient(ellipse at 78% 28%, rgba(200, 169, 106, 0.12), transparent 42%),
     linear-gradient(135deg, #0B0B0C 0%, #181719 52%, #0B0B0C 100%);
 }
 
-.hero-cinematic-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.hero-video-column {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-video-column {
+    justify-content: flex-end;
+  }
+}
+
+.hero-video-feature {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 360px, 39vh);
+  aspect-ratio: 9 / 16;
   overflow: hidden;
-  opacity: 0.92;
-  pointer-events: none;
+  background: #0B0B0C;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
 }
 
 .hero-scroll-video {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
-  object-position: center 42%;
-  filter: brightness(0.64) saturate(0.78) contrast(1.04);
+  object-fit: contain;
+  object-position: center;
+  background: #0B0B0C;
+  filter: brightness(0.86) saturate(0.86) contrast(1.04);
 }
 
-.hero-cinematic-shade {
+.hero-video-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(11, 11, 12, 0.93) 0%, rgba(11, 11, 12, 0.78) 42%, rgba(11, 11, 12, 0.46) 100%),
-    linear-gradient(0deg, rgba(11, 11, 12, 0.5) 0%, transparent 54%);
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(11, 11, 12, 0.76) 0%, rgba(11, 11, 12, 0.16) 30%, transparent 58%);
 }
 
 .hero-cinematic-glow {
   z-index: 1;
   opacity: 0.65;
+}
+
+.hero-video-caption {
+  z-index: 1;
 }
 
 .hero-cinematic-section .hero-intro-copy .text-alabaster {
@@ -213,10 +229,15 @@ body {
   color: var(--accent-gold-light);
 }
 
-@media (min-width: 1024px) {
-  .hero-cinematic-shade {
-    background:
-      linear-gradient(90deg, rgba(11, 11, 12, 0.97) 0%, rgba(11, 11, 12, 0.82) 40%, rgba(11, 11, 12, 0.4) 78%, rgba(11, 11, 12, 0.58) 100%),
-      linear-gradient(0deg, rgba(11, 11, 12, 0.5) 0%, transparent 54%);
+@media (max-width: 639px) {
+  .hero-video-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .hero-video-caption .font-serif {
+    font-size: 1.1rem;
   }
 }

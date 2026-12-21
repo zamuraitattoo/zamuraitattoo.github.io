@@ -56,14 +56,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // The still poster remains visible when motion or network settings call for less media.
   const cinematicHero = document.querySelector('.hero-cinematic-section');
   const heroVideo = document.getElementById('heroScrollVideo');
-  const heroMedia = cinematicHero?.querySelector('.hero-cinematic-media');
+  const heroVideoPanel = heroVideo?.closest('.hero-video-feature');
+  const compactScrubLayout = window.matchMedia('(max-width: 767px)').matches;
+  const heroScrubTrigger = heroVideoPanel;
   const heroVideoSource = heroVideo?.querySelector('source[data-src]');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const constrainedConnection = connection?.saveData ||
     connection?.effectiveType === '2g' || connection?.effectiveType === 'slow-2g';
 
-  if (cinematicHero && heroVideo && heroMedia && heroVideoSource &&
+  if (cinematicHero && heroVideo && heroVideoPanel && heroScrubTrigger && heroVideoSource &&
       window.gsap && window.ScrollTrigger && !prefersReducedMotion && !constrainedConnection) {
     window.gsap.registerPlugin(window.ScrollTrigger);
 
@@ -78,14 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       window.gsap.timeline({
         scrollTrigger: {
-          trigger: cinematicHero,
+          trigger: heroScrubTrigger,
           start: () => {
             const stickyHeader = document.querySelector('header');
             return `top top+=${stickyHeader?.offsetHeight || 0}`;
           },
-          end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 768 ? 1.1 : 1.4))}`,
+          end: () => `+=${Math.round(window.innerHeight * (compactScrubLayout ? 1.05 : 1.4))}`,
           scrub: 0.12,
-          pin: true,
+          pin: heroScrubTrigger,
           pinSpacing: true,
           anticipatePin: 1,
           invalidateOnRefresh: true
@@ -102,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           }
         }, 0)
-        .to(heroMedia, { opacity: 0, duration: 0.22, ease: 'none' }, 0.78);
+        .to(heroVideo, { opacity: 0, duration: 0.22, ease: 'none' }, 0.78);
     };
 
     const loadHeroVideo = () => {
