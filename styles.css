@@ -177,7 +177,7 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: center 68%;
   filter: brightness(0.64) saturate(0.78) contrast(1.04);
 }
 
@@ -215,10 +215,10 @@ body {
 
 @media (max-width: 767px) {
   .hero-scroll-video {
-    top: -8%;
+    top: -16%;
     bottom: auto;
-    height: 116%;
-    object-position: center 60%;
+    height: 132%;
+    object-position: center 68%;
   }
 }
 
