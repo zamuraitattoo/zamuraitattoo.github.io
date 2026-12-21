@@ -62,7 +62,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=cinematic-scroll-3" />
+  <link rel="stylesheet" href="styles.css?v=cinematic-scroll-4" />
   <link rel="icon" type="image/svg+xml" href="images/zamurai-emblem.svg" />
 
   <!-- Built-in Animations & Bright Brand Effects -->
@@ -326,7 +326,13 @@
 
   <main>
     <!-- HERO SECTION -->
-    <section id="hero" class="hero-section hero-cinematic-section relative pt-10 pb-20 lg:pt-16 lg:pb-28 border-b border-alabaster/10">
+    <section id="hero" class="hero-section hero-cinematic-section relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden border-b border-alabaster/10">
+      <div class="hero-cinematic-media" aria-hidden="true">
+        <video id="heroScrollVideo" class="hero-scroll-video" muted playsinline preload="none" poster="images/goddes parvathi realism tattoo.JPG" tabindex="-1">
+          <source data-src="videos/zamurai-intro.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-cinematic-shade"></div>
+      </div>
       <div class="hero-cinematic-glow pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-gold/10 blur-[130px]"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -375,14 +381,12 @@
             </div>
           </div>
 
-          <!-- Hero Right Visual: contained cinematic video -->
-          <div class="hero-video-column lg:col-span-5 relative">
-            <div class="hero-video-feature rounded-2xl overflow-hidden border border-gold/40 bg-charcoal shadow-xl">
-              <video id="heroScrollVideo" class="hero-scroll-video" muted playsinline preload="none" poster="images/goddes parvathi realism tattoo.JPG" tabindex="-1" aria-label="Cinematic video from Zamurai Tattoo Studio">
-                <source data-src="videos/zamurai-intro.mp4" type="video/mp4" />
-              </video>
-              <div class="hero-video-shade" aria-hidden="true"></div>
-              <div class="hero-video-caption absolute bottom-4 left-4 right-4 p-4 rounded-xl glass-panel flex items-center justify-between gap-4">
+          <!-- Hero Right Visual (Tattoo Masterwork Only) -->
+          <div class="lg:col-span-5 relative reveal-up">
+            <div class="relative rounded-2xl overflow-hidden border border-gold/40 bg-charcoal shadow-xl group">
+              <img src="images/goddes parvathi realism tattoo.JPG" alt="Realistic Black and Grey Goddess Parvathi Tattoo at Zamurai Tattoo Studio in Chullikkal, Fort Kochi" class="w-full h-[460px] sm:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700" fetchpriority="high" />
+              <div class="absolute inset-0 bg-gradient-to-t from-alabaster/65 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl glass-panel flex items-center justify-between gap-4">
                 <div>
                   <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-semibold block">Signature Masterwork</span>
                   <p class="font-serif text-xl font-bold text-alabaster">Realistic Black &amp; Grey</p>
@@ -1151,6 +1155,6 @@
   <!-- GSAP 3.15.1 and ScrollTrigger are self-hosted to avoid third-party CDN blockers. -->
   <script defer src="vendor/scroll/core.min.js?v=3.15.1"></script>
   <script defer src="vendor/scroll/trigger.min.js?v=3.15.1"></script>
-  <script defer src="script.js?v=cinematic-scroll-2"></script>
+  <script defer src="script.js?v=cinematic-scroll-4"></script>
 </body>
 </html>

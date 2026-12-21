@@ -156,66 +156,42 @@ body {
 /* Cinematic scroll-scrub layer, limited to the homepage introduction. */
 .hero-cinematic-section {
   isolation: isolate;
-  overflow: visible;
   background:
     radial-gradient(ellipse at 78% 28%, rgba(200, 169, 106, 0.12), transparent 42%),
     linear-gradient(135deg, #0B0B0C 0%, #181719 52%, #0B0B0C 100%);
 }
 
-.hero-video-column {
-  display: flex;
-  justify-content: center;
-}
-
-@media (min-width: 1024px) {
-  .hero-video-column {
-    justify-content: flex-end;
-  }
-}
-
-.hero-video-feature {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 360px, 39vh);
-  aspect-ratio: 9 / 16;
+.hero-cinematic-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  background: #0B0B0C;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+  opacity: 0.92;
+  pointer-events: none;
 }
 
 .hero-scroll-video {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
-  object-position: center;
-  background: #0B0B0C;
-  filter: brightness(0.86) saturate(0.86) contrast(1.04);
+  object-fit: cover;
+  object-position: center 60%;
+  filter: brightness(0.64) saturate(0.78) contrast(1.04);
 }
 
-.hero-video-shade {
+.hero-cinematic-shade {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(0deg, rgba(11, 11, 12, 0.76) 0%, rgba(11, 11, 12, 0.16) 30%, transparent 58%);
+  background:
+    linear-gradient(90deg, rgba(11, 11, 12, 0.93) 0%, rgba(11, 11, 12, 0.78) 42%, rgba(11, 11, 12, 0.46) 100%),
+    linear-gradient(0deg, rgba(11, 11, 12, 0.5) 0%, transparent 54%);
 }
 
 .hero-cinematic-glow {
   z-index: 1;
   opacity: 0.65;
-}
-
-.hero-video-caption {
-  z-index: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.8rem;
-}
-
-.hero-video-caption .font-serif {
-  font-size: 1.1rem;
 }
 
 .hero-cinematic-section .hero-intro-copy .text-alabaster {
@@ -235,4 +211,21 @@ body {
 .hero-secondary-cta:hover {
   border-color: var(--accent-gold);
   color: var(--accent-gold-light);
+}
+
+@media (max-width: 767px) {
+  .hero-scroll-video {
+    top: -8%;
+    bottom: auto;
+    height: 116%;
+    object-position: center 60%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-cinematic-shade {
+    background:
+      linear-gradient(90deg, rgba(11, 11, 12, 0.97) 0%, rgba(11, 11, 12, 0.82) 40%, rgba(11, 11, 12, 0.4) 78%, rgba(11, 11, 12, 0.58) 100%),
+      linear-gradient(0deg, rgba(11, 11, 12, 0.5) 0%, transparent 54%);
+  }
 }
