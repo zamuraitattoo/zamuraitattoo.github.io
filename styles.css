@@ -152,3 +152,71 @@ body {
   }
 
 }
+
+/* Cinematic scroll-scrub layer, limited to the homepage introduction. */
+.hero-cinematic-section {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(200, 169, 106, 0.12), transparent 42%),
+    linear-gradient(135deg, #0B0B0C 0%, #181719 52%, #0B0B0C 100%);
+}
+
+.hero-cinematic-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.hero-scroll-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.64) saturate(0.78) contrast(1.04);
+}
+
+.hero-cinematic-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 12, 0.93) 0%, rgba(11, 11, 12, 0.78) 42%, rgba(11, 11, 12, 0.46) 100%),
+    linear-gradient(0deg, rgba(11, 11, 12, 0.5) 0%, transparent 54%);
+}
+
+.hero-cinematic-glow {
+  z-index: 1;
+  opacity: 0.65;
+}
+
+.hero-cinematic-section .hero-intro-copy .text-alabaster {
+  color: #F4F1EA;
+}
+
+.hero-cinematic-section .hero-intro-copy .text-pewter {
+  color: rgba(244, 241, 234, 0.72);
+}
+
+.hero-secondary-cta {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  color: #F4F1EA;
+}
+
+.hero-secondary-cta:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-light);
+}
+
+@media (min-width: 1024px) {
+  .hero-cinematic-shade {
+    background:
+      linear-gradient(90deg, rgba(11, 11, 12, 0.97) 0%, rgba(11, 11, 12, 0.82) 40%, rgba(11, 11, 12, 0.4) 78%, rgba(11, 11, 12, 0.58) 100%),
+      linear-gradient(0deg, rgba(11, 11, 12, 0.5) 0%, transparent 54%);
+  }
+}

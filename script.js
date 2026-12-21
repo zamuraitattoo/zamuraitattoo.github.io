@@ -52,6 +52,82 @@ document.addEventListener('DOMContentLoaded', () => {
     compactViewport.addEventListener('change', updateWhatsappVisibility);
   }
 
+  // Scroll-controlled cinematic video for the homepage introduction.
+  // The still poster remains visible when motion or network settings call for less media.
+  const cinematicHero = document.querySelector('.hero-cinematic-section');
+  const heroVideo = document.getElementById('heroScrollVideo');
+  const heroMedia = cinematicHero?.querySelector('.hero-cinematic-media');
+  const heroVideoSource = heroVideo?.querySelector('source[data-src]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const constrainedConnection = connection?.saveData ||
+    connection?.effectiveType === '2g' || connection?.effectiveType === 'slow-2g';
+
+  if (cinematicHero && heroVideo && heroMedia && heroVideoSource &&
+      window.gsap && window.ScrollTrigger && !prefersReducedMotion && !constrainedConnection) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+
+    let scrubInitialized = false;
+    const initializeScrub = () => {
+      if (scrubInitialized || heroVideo.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+          !Number.isFinite(heroVideo.duration) || heroVideo.duration <= 0) return;
+
+      scrubInitialized = true;
+      const playhead = { time: 0 };
+      const lastFrame = Math.max(0, heroVideo.duration - 0.04);
+
+      window.gsap.timeline({
+        scrollTrigger: {
+          trigger: cinematicHero,
+          start: () => {
+            const stickyHeader = document.querySelector('header');
+            return `top top+=${stickyHeader?.offsetHeight || 0}`;
+          },
+          end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 768 ? 1.1 : 1.4))}`,
+          scrub: 0.12,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      })
+        .to(playhead, {
+          time: lastFrame,
+          duration: 1,
+          ease: 'none',
+          onUpdate: () => {
+            if (heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+                Math.abs(heroVideo.currentTime - playhead.time) > 0.015) {
+              heroVideo.currentTime = playhead.time;
+            }
+          }
+        }, 0)
+        .to(heroMedia, { opacity: 0, duration: 0.22, ease: 'none' }, 0.78);
+    };
+
+    const loadHeroVideo = () => {
+      if (heroVideoSource.src) return;
+      heroVideo.preload = 'auto';
+      heroVideoSource.src = heroVideoSource.dataset.src;
+      heroVideo.load();
+    };
+
+    heroVideo.addEventListener('loadeddata', initializeScrub, { once: true });
+    heroVideo.addEventListener('loadedmetadata', initializeScrub, { once: true });
+
+    if ('IntersectionObserver' in window) {
+      const videoLoadObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          videoLoadObserver.disconnect();
+          loadHeroVideo();
+        }
+      }, { rootMargin: '240px 0px' });
+      videoLoadObserver.observe(cinematicHero);
+    } else {
+      loadHeroVideo();
+    }
+  }
+
   // Dynamic Decap CMS Portfolio Gallery Loader
   const grid = document.getElementById("portfolioGrid");
   if (grid) {

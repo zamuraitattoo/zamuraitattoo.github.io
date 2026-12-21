@@ -34,6 +34,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS + Bright Studio Gallery Palette -->
@@ -62,7 +63,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=mobile-cta-2" />
+  <link rel="stylesheet" href="styles.css?v=cinematic-scroll-1" />
   <link rel="icon" type="image/svg+xml" href="images/zamurai-emblem.svg" />
 
   <!-- Built-in Animations & Bright Brand Effects -->
@@ -326,13 +327,19 @@
 
   <main>
     <!-- HERO SECTION -->
-    <section id="hero" class="hero-section relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden border-b border-alabaster/10 bg-gradient-to-b from-elevated/60 to-obsidian">
-      <div class="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-gold/10 blur-[130px]"></div>
+    <section id="hero" class="hero-section hero-cinematic-section relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden border-b border-alabaster/10">
+      <div class="hero-cinematic-media" aria-hidden="true">
+        <video id="heroScrollVideo" class="hero-scroll-video" muted playsinline preload="none" poster="images/goddes parvathi realism tattoo.JPG" tabindex="-1">
+          <source data-src="videos/zamurai-intro.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-cinematic-shade"></div>
+      </div>
+      <div class="hero-cinematic-glow pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-gold/10 blur-[130px]"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <!-- Hero Left Copy -->
-          <div class="lg:col-span-7 space-y-6 reveal-up">
+          <div class="hero-intro-copy lg:col-span-7 space-y-6 reveal-up">
             <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/40 text-xs font-mono text-gold shadow-sm">
               <span>✦</span>
               <span>2 YEARS PRACTICE IN CALGARY, CANADA</span>
@@ -349,7 +356,7 @@
               <a href="#estimator" class="px-7 py-4 rounded-full bg-gold text-white font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-goldLight hover:-translate-y-0.5 transition-all shadow-lg shadow-gold/20">
                 Get Session Estimate &amp; Book ↗
               </a>
-              <a href="#portfolio" class="px-7 py-4 rounded-full bg-charcoal border border-alabaster/20 text-alabaster font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-gold hover:text-gold transition-all">
+              <a href="#portfolio" class="hero-secondary-cta px-7 py-4 rounded-full font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
                 Explore Masterworks
               </a>
             </div>
@@ -1146,6 +1153,8 @@
     </span>
   </a>
 
-  <script src="script.js?v=mobile-cta-2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="script.js?v=cinematic-scroll-1"></script>
 </body>
 </html>
