@@ -215,7 +215,7 @@
         "name": "How much does a custom or full-day tattoo session cost at Zamurai Tattoo Fort Kochi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Full-day custom tattoo sessions are estimated at ₹25,000 – ₹35,000 depending on the size, placement, and level of detail. For smaller or medium custom tattoos, simply send your preferred size and reference image to our WhatsApp (+91 90481 69666) for an accurate quote."
+          "text": "Tattoo pricing starts at ₹2,000 for the first square inch, including sterile station setup and hygiene standards. Each additional square inch is ₹900 by default, ₹800 for simple designs, or ₹1,000 for highly detailed designs. Full-day sessions use the same size-based pricing. Send your dimensions and reference to WhatsApp for a final quote."
         }
       },
       {
@@ -780,7 +780,7 @@
             <span class="font-mono text-xs uppercase tracking-[0.25em] text-gold font-semibold block">Interactive Studio Concierge</span>
             <h2 class="font-serif text-3xl sm:text-5xl font-bold text-alabaster leading-tight">Session &amp; Estimate Guide.</h2>
             <p class="text-pewter text-sm leading-relaxed">
-              Full-day custom tattoo sessions are estimated at <strong class="text-gold">₹25,000 – ₹35,000</strong> depending on the size, placement, and level of detail. For smaller or medium pieces, send your preferred size and reference on WhatsApp for a personalized quote.
+              Tattoo pricing starts at <strong class="text-gold">₹2,000 for the first square inch</strong>, including sterile station setup and hygiene standards. Each additional square inch is <strong class="text-gold">₹900 by default</strong> (₹800 for simple designs or ₹1,000 for highly detailed work). Full-day sessions use the same size-based pricing.
             </p>
             <div class="p-5 rounded-2xl bg-charcoal border border-gold/30 shadow-sm space-y-3 text-xs">
               <div class="font-mono text-gold font-semibold uppercase tracking-wider">Included in Every Session:</div>
@@ -816,8 +816,26 @@
             </div>
 
             <div>
-              <label for="calcNotes" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">3. Describe Your Preferred Size, Placement &amp; Reference</label>
-              <textarea id="calcNotes" rows="2" placeholder="e.g., Realistic black and grey or stipple realism on forearm/thigh. I will share my reference photo on WhatsApp..." class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
+                <div>
+                  <label for="calcSize" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">3. Tattoo Size (inches)</label>
+                  <input id="calcSize" type="text" inputmode="text" placeholder="e.g., 2x2" oninput="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none" />
+                  <p class="text-pewter text-xs mt-2">Enter width × height, such as 2x2 inches.</p>
+                </div>
+                <div>
+                  <label for="calcRate" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">4. Design Complexity</label>
+                  <select id="calcRate" onchange="updateEstimate()" class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none">
+                    <option value="900" selected>Standard · ₹900 per additional sq in</option>
+                    <option value="800">Simple · ₹800 per additional sq in</option>
+                    <option value="1000">Highly detailed · ₹1,000 per additional sq in</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <label for="calcNotes" class="block font-mono text-xs font-semibold uppercase text-gold mb-2">5. Placement &amp; Reference Notes</label>
+                <textarea id="calcNotes" rows="2" placeholder="Describe the placement and style. You can share your reference photo on WhatsApp..." class="w-full rounded-xl bg-obsidian border border-alabaster/15 px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none"></textarea>
+              </div>
             </div>
 
             <!-- Live Readout -->
@@ -827,12 +845,12 @@
                 <span id="outDuration" class="font-serif text-xl font-bold text-alabaster">Full-Day Session</span>
               </div>
               <div>
-                <span class="font-mono text-[10px] uppercase text-pewter block">Estimated Range</span>
-                <span id="outEstimate" class="font-serif text-xl font-bold text-gold block mt-0.5">₹25,000 – ₹35,000</span>
+                <span class="font-mono text-[10px] uppercase text-pewter block">Estimated Total</span>
+                <span id="outEstimate" class="font-serif text-xl font-bold text-gold block mt-0.5">Enter size</span>
               </div>
               <div>
-                <span class="font-mono text-[10px] uppercase text-pewter block">Final Quote</span>
-                <span id="outNote" class="font-mono text-xs text-alabaster block mt-1">Depends on size &amp; detail</span>
+                <span class="font-mono text-[10px] uppercase text-pewter block">Pricing Basis</span>
+                <span id="outNote" class="font-mono text-xs text-alabaster block mt-1">₹2,000 first sq in + ₹900 per additional sq in</span>
               </div>
             </div>
 
@@ -900,7 +918,7 @@
               <span class="text-gold font-mono text-sm group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="text-pewter text-sm mt-3 leading-relaxed">
-              Full-day custom sessions are estimated at <strong class="text-alabaster">₹25,000 – ₹35,000</strong> depending on the size, placement, and level of detail. For smaller or medium tattoos, send your preferred size and reference image directly to our WhatsApp at <a href="https://wa.me/919048169666" class="text-gold font-medium underline">+91 90481 69666</a> for an accurate quote.
+              Pricing starts at <strong class="text-alabaster">₹2,000 for the first square inch</strong>, including sterile station setup and hygiene standards. Each additional square inch is <strong class="text-alabaster">₹900 by default</strong> (₹800 for simple designs or ₹1,000 for highly detailed designs). Full-day sessions use the same size-based pricing. Send your size and reference to <a href="https://wa.me/919048169666" class="text-gold font-medium underline">+91 90481 69666</a> for a final quote.
             </p>
           </details>
 
@@ -957,37 +975,53 @@
       window.updateEstimate = function() {
         const styleEl = document.getElementById('calcStyle');
         const scaleEl = document.getElementById('calcScale');
+        const sizeEl = document.getElementById('calcSize');
+        const rateEl = document.getElementById('calcRate');
         const outDur = document.getElementById('outDuration');
         const outEst = document.getElementById('outEstimate');
         const outNote = document.getElementById('outNote');
-        if (!styleEl || !scaleEl || !outDur || !outEst || !outNote) return;
+        if (!styleEl || !scaleEl || !sizeEl || !rateEl || !outDur || !outEst || !outNote) return;
 
         const style = styleEl.value;
         const scale = scaleEl.value;
 
         if (style === 'piercing') {
           outDur.textContent = '20 – 30 Mins';
-          outEst.textContent = 'Titanium & 316L Steel';
-          outNote.textContent = 'Message on WhatsApp for jewelry quote';
+          outEst.textContent = 'Message for quote';
+          outNote.textContent = 'Piercing jewelry is quoted separately';
           return;
+        }
+
+        const sizeMatch = sizeEl.value.trim().match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)$/i);
+        const rate = Number(rateEl.value) || 900;
+        const rateLabel = rate === 800 ? 'Simple' : rate === 1000 ? 'Highly detailed' : 'Standard';
+        if (!sizeEl.value.trim()) {
+          outEst.textContent = 'Enter size';
+          outNote.textContent = 'Example: 2x2 inches';
+        } else if (!sizeMatch || Number(sizeMatch[1]) <= 0 || Number(sizeMatch[2]) <= 0) {
+          outEst.textContent = 'Check size format';
+          outNote.textContent = 'Enter width × height, such as 2x2';
+        } else {
+          const width = Number(sizeMatch[1]);
+          const height = Number(sizeMatch[2]);
+          const area = width * height;
+          const billedArea = Math.max(area, 1);
+          const additionalArea = Math.max(0, billedArea - 1);
+          const total = Math.round(2000 + additionalArea * rate);
+          const areaLabel = Number.isInteger(area) ? String(area) : area.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+          const additionalLabel = Number.isInteger(additionalArea) ? String(additionalArea) : additionalArea.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+          outEst.textContent = `₹${total.toLocaleString('en-IN')}`;
+          outNote.textContent = `${areaLabel} sq in · ₹2,000 first + ${additionalLabel} × ₹${rate} (${rateLabel})`;
         }
 
         if (scale === 'small') {
           outDur.textContent = '1 – 2 Hours';
-          outEst.textContent = 'Custom Quote';
-          outNote.textContent = 'Send size & reference on WhatsApp';
         } else if (scale === 'medium') {
           outDur.textContent = 'Half-Day Session';
-          outEst.textContent = 'Custom Quote';
-          outNote.textContent = 'Based on placement & detail';
         } else if (scale === 'large') {
           outDur.textContent = 'Full-Day Session';
-          outEst.textContent = '₹25,000 – ₹35,000';
-          outNote.textContent = 'Depends on size & detail';
         } else {
           outDur.textContent = 'Multi-Session Project';
-          outEst.textContent = '₹25,000 – ₹35,000 / day';
-          outNote.textContent = 'Custom session plan via WhatsApp';
         }
       };
     }
@@ -996,16 +1030,26 @@
       window.sendEstimatorWhatsApp = function() {
         const styleSel = document.getElementById('calcStyle');
         const scaleSel = document.getElementById('calcScale');
+        const sizeEl = document.getElementById('calcSize');
+        const rateSel = document.getElementById('calcRate');
         const notesEl = document.getElementById('calcNotes');
         const estEl = document.getElementById('outEstimate');
+        const outNote = document.getElementById('outNote');
         if (!styleSel || !scaleSel) return;
 
         const notes = notesEl ? notesEl.value.trim() : '';
         const styleText = styleSel.options[styleSel.selectedIndex].text;
         const scaleText = scaleSel.options[scaleSel.selectedIndex].text;
-        const estText = estEl ? estEl.textContent : '₹25,000 – ₹35,000';
+        const sizeText = sizeEl ? sizeEl.value.trim() : '';
+        const rateText = rateSel ? rateSel.options[rateSel.selectedIndex].text : 'Standard · ₹900 per additional sq in';
+        const estText = estEl ? estEl.textContent : 'Enter size';
+        const basisText = outNote ? outNote.textContent : '';
 
-        const msg = `Hi Stevin! I would like to get an estimate at Zamurai Tattoo Fort Kochi:\n• Service/Style: ${styleText}\n• Scale: ${scaleText}\n• Estimate Shown: ${estText}\n• Details & Reference: ${notes || 'I will share my reference photo and preferred size here.'}`;
+        const isPiercing = styleSel.value === 'piercing';
+        const pricingDetails = isPiercing
+          ? `• Estimated Duration: 20 – 30 minutes\n• Estimate Shown: ${estText}\n• ${basisText}`
+          : `• Scale: ${scaleText}\n• Tattoo Size: ${sizeText || 'Not entered'} inches\n• Additional-area rate: ${rateText}\n• Estimate Shown: ${estText}\n• Estimate basis: ${basisText}`;
+        const msg = `Hi Stevin! I would like to get an estimate at Zamurai Tattoo:\n• Service/Style: ${styleText}\n${pricingDetails}\n• Placement, details & reference: ${notes || 'I will share my reference photo here.'}`;
         window.open(`https://wa.me/919048169666?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       };
     }
