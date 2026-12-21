@@ -121,3 +121,6 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Render the supplied white emblem on the light homepage brand chips. */
+.logo-mark-dark { filter: brightness(0); }
