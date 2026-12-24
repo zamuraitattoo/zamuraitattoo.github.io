@@ -27,7 +27,7 @@ Check your live Google Ads / Tag Assistant setup after deployment. If the same G
 
 BUSINESS DETAILS
 Zamurai Tattoo & Piercing Studio
-St Cecilian Club Road, Chullikkal, Fort Kochi, Kerala, India
+St Cecilian Club Road, Chullickal, Fort Kochi, Kerala, India
 WhatsApp: +91 90481 69666
 Instagram: https://www.instagram.com/zamurai_tattoo/
 Email: zamuraitattookochi@gmail.com

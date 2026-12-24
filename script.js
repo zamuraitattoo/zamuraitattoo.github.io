@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Direct WhatsApp Consultation Dispatch
 function sendQuickWhatsApp(customText) {
-  const text = customText || "Hi Stevin! I visited zamuraitattoo.com and would like to book a consultation at Zamurai Tattoo & Piercing Studio in Chullikkal, Fort Kochi.";
+  const text = customText || "Hi Stevin! I visited zamuraitattoo.com and would like to book a consultation at Zamurai Tattoo & Piercing Studio in Chullickal, Fort Kochi.";
   window.open(`https://wa.me/919048169666?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 }
 
